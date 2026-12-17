@@ -52,8 +52,8 @@ cafe-origen-analitica/
 ## Desde cero
 
 ```bash
-git clone https://github.com/valentina07333-ui/caf--origen-analitica1.git
-cd caf--origen-analitica1
+git clone https://github.com/valentina07333-ui/cafe-origen-analitica--.git
+cd cafe-origen-analitica--
 node src/reporte.js
 node src/reporte.js 100000
 ```

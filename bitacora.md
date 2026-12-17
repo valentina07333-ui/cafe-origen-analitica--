@@ -14,7 +14,7 @@
 
 ## Casos borde detectados
 
-- En la ciudad del id 5 aparece `medellín` en minúscula y en otras filas aparece `Medellín`. Voy a normalizar mayúsculas y espacios al agrupar por ciudad, pero dejaré el dato original sin cambiar.
+- En la ciudad del id 5 aparece `medellín ` en minúscula y con un espacio final; en otras filas aparece `Medellín`. Voy a conservar ese dato y normalizar mayúsculas y espacios al agrupar por ciudad.
 - En el id 8 la cantidad es 0. Voy a conservar la fila, pero no la contaré como una compra en los cálculos de ventas.
 - Un cliente puede aparecer en varias filas, como C01 en los ids 1, 4 y 11. Voy a contar cada fila como una compra y no voy a borrar las filas repetidas.
 - C06 solo aparece en el id 8, que tiene cantidad 0. Voy a mantener el registro, pero no lo contaré como cliente con una compra válida.
@@ -23,7 +23,7 @@
 
 Cada fila es una venta. Tiene `id` (número único, 1–12), `fecha` (texto `AAAA-MM-DD`), `cliente` (código que puede repetirse), `producto`, `ciudad`, `cantidad` y `precio` unitario en pesos colombianos. Dejé la fecha como texto porque todavía no hago cálculos con ella.
 
-Encontré dos casos que había que cuidar. En el id 5, Medellín aparece como `medellín`; por eso normalizo espacios y mayúsculas en `analitica.js`, sin tocar `datos.js`. El id 8 tiene cantidad 0: lo dejo en los datos, pero no lo cuento como compra. C06 solo aparece en esa fila. También comprobé que C01 está en los ids 1, 4 y 11; C02 y C03 aparecen dos veces.
+Encontré dos casos que había que cuidar. En el id 5, Medellín aparece como `medellín `, con un espacio final; por eso normalizo espacios y mayúsculas en `analitica.js`, sin alterar ese dato en `datos.js`. El id 8 tiene cantidad 0: lo dejo en los datos, pero no lo cuento como compra. C06 solo aparece en esa fila. También comprobé que C01 está en los ids 1, 4 y 11; C02 y C03 aparecen dos veces.
 
 ## Indicadores de ventas
 
