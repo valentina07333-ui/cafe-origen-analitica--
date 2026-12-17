@@ -131,4 +131,44 @@ Esta tabla junta mis trazas de `totalVendido` y `ventaMayor`. El total va crecie
 
 Usé la traza para revisar dos respuestas a mano. Sumé las ventas con cantidad mayor que 0 y me dio 985.000. También comparé los valores y la venta mayor quedó con el id 10, por 168.000. Después ejecuté `node src/pruebas.js`: mostró 985000 y el id 10. Los dos resultados coinciden.
 
-También comparé estilos. Las versiones `M` de los tres indicadores usan `filter`, `map` y `reduce`, así que
+También comparé estilos. Las versiones `M` de los tres indicadores usan `filter`, `map` y `reduce`, así que crean listas aparte. Las comparé con las versiones de ciclos usando `node src/verificar.js`: dieron el mismo resultado con todas las ventas. También probé una venta y un arreglo vacío; coincidieron en esos casos.
+
+Con el generador probé `totalCiudadCadena` y `totalCiudadUnaPasada` con 10.000 ventas. Para Medellín, ambas dieron 507.843.000.
+
+`totalCiudadCadena` hace cuatro recorridos: `map` y `filter` revisan las 10.000 ventas; el segundo `map` y `reduce` revisan solo las ventas que quedaron en el filtro. Crea tres arreglos temporales. Tarda O(n) y usa O(n) de memoria extra.
+
+Si llamamos k a las ventas que pasan el filtro, la cadena revisa n + n + k + k elementos. Como k no puede ser mayor que n, son como máximo 4n. En Big O se quita ese 4 porque es un número fijo; por eso queda O(n), igual que una pasada. La cadena hace más trabajo en la práctica, pero su crecimiento sigue siendo lineal.
+
+`totalCiudadUnaPasada` revisa todas las ventas una vez y no crea arreglos temporales. Tarda O(n) y usa O(1) de memoria extra. Por eso elegí esta versión para el reporte. `unidadesPorProducto` agrupa unidades. `topProductosPorValor` suma por producto, ordena y devuelve los primeros k; tarda O(n+p log p). `ventasDelDia` devuelve las ventas válidas de una fecha.
+
+## Preguntas de la sesión
+
+| Función | ¿Qué reviso? | ¿Qué dejo pasar? | ¿Qué saco de cada venta? | ¿Qué sumo? | ¿Cómo junto? |
+|---|---|---|---|---|---|
+| `totalVendidoM` | Todas las ventas. | Las que tienen cantidad mayor que 0. | Cuánto vale (`cantidad * precio`). | Los valores. | No las junto por grupo. |
+| `unidadesVendidasM` | Todas las ventas. | Las que tienen cantidad mayor que 0. | La cantidad de unidades. | Las unidades. | No las junto por grupo. |
+| `ventasPorCiudadM` | Todas las ventas. | Las que tienen cantidad mayor que 0 y son de la ciudad que busco. | La ciudad sin espacios sobrantes y en minúsculas; cuánto vale la venta. | Los valores de esa ciudad. | No hago grupos. |
+| `totalPorCiudad` | Todas las ventas. | Las que tienen cantidad mayor que 0. | La ciudad normalizada y cuánto vale la venta. | El valor vendido. | Guardo un total por ciudad. |
+| `unidadesPorProducto` | Todas las ventas. | Las que tienen cantidad mayor que 0. | El producto y sus unidades. | Las unidades vendidas. | Guardo un total por producto. |
+| `topProductosPorValor` | Todas las ventas. | Las que tienen cantidad mayor que 0. | El producto y cuánto vale la venta. | El dinero de cada producto. | Sumo por producto, ordeno y devuelvo los primeros `k`. |
+
+## Errores que reportó la gerente
+
+### 1. Bogotá salía varias veces
+
+- **Síntoma:** Bogotá aparecía separada en el total por ciudad.
+- **Entrada que lo produce:** tres ventas de $1.000 por unidad, con cantidades 1, 2 y 3. Las ciudades eran `Bogotá`, `Bogotá ` y `bogotá`.
+- **Hipótesis:** pensé que los espacios y las mayúsculas podían hacer que se vieran como ciudades distintas.
+- **Prueba realizada:** agrupé los nombres tal como estaban y salieron tres resultados: $1.000, $2.000 y $3.000. Luego probé `totalPorCiudad` con las mismas ventas y salió un solo Bogotá con $6.000.
+- **Causa:** estaba comparando los nombres sin arreglarlos primero.
+- **Corrección:** quito los espacios de sobra y pongo el nombre en minúsculas antes de agrupar. Para mostrarlo, dejo la primera letra en mayúscula.
+
+### 2. El ticket promedio salía como `NaN`
+
+- **Síntoma:** el ticket salía como `NaN` en un día sin ventas.
+- **Entrada que lo produce:** el 2026-09-07, que no tiene ventas en la muestra.
+- **Hipótesis:** pensé que el problema era que estaba intentando dividir.
+- **Prueba realizada:** `ventasDelDia(ventas, "2026-09-07")` dio 0 ventas. Si divido 0 entre 0 sale `NaN`, pero `ticketPromedio` con esas ventas devuelve 0.
+- **Causa:** el contador de ventas era 0 y no se revisaba antes de dividir.
+- **Corrección:** primero reviso si el contador es 0. Si lo es, devuelvo 0; si no, hago la división.
+

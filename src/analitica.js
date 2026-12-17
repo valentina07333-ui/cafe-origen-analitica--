@@ -288,3 +288,18 @@ function topProductosPorValor(ventas, k) {
   });
   return arreglo.slice(0, k);
 }
+
+
+function ventasDelDia(ventas, fecha) {
+  let resultado = [];
+  let buscada = fecha.trim();
+
+  for (let i = 0; i < ventas.length; i++) {
+    let venta = ventas[i];
+    if (venta.cantidad > 0 && venta.fecha == buscada) {
+      resultado.push(venta);
+    }
+  }
+
+  return resultado;
+}
