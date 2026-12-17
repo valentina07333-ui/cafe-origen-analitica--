@@ -368,3 +368,35 @@ function primeraVentaConteo(ventas, contador) {
   contador.operaciones = contador.operaciones + 1;
   return ventas[0];
 }
+
+function comprasPorCliente(ventas) {
+  let resultado = new Map();
+
+  for (let i = 0; i < ventas.length; i++) {
+    let venta = ventas[i];
+    if (venta.cantidad > 0) {
+      if (resultado.has(venta.cliente) == false) {
+        resultado.set(venta.cliente, 0);
+      }
+      resultado.set(venta.cliente, resultado.get(venta.cliente) + 1);
+    }
+  }
+
+  return resultado;
+}
+
+function clientesRecurrentesOriginal(ventas) {
+  let recurrentes = [];
+
+  for (let i = 0; i < ventas.length; i++) {
+    for (let j = i + 1; j < ventas.length; j++) {
+      if (ventas[i].cliente === ventas[j].cliente &&
+          !recurrentes.includes(ventas[i].cliente)) {
+        recurrentes.push(ventas[i].cliente);
+      }
+    }
+  }
+
+  return recurrentes;
+}
+

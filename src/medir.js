@@ -56,3 +56,31 @@ for(let i=1;i<tabla.length;i++){
 console.table(crecimiento);
 
 let tamanosTiempo = [1000, 2000, 4000, 8000, 10000, 16000, 100000];
+
+for(let i=0;i<tamanosTiempo.length;i++){
+    let n=tamanosTiempo[i];
+    let ventas=generarVentas(n);
+
+    if(n<=16000){
+        let etiquetaOriginal="clientesRecurrentesOriginal n="+n;
+        console.time(etiquetaOriginal);
+        clientesRecurrentesOriginal(ventas);
+        console.timeEnd(etiquetaOriginal);
+    }else{
+        console.log("clientesRecurrentesOriginal n="+n+": no se ejecuto por el costo");
+    }
+    let etiqueta = "clientesRecurrentes n=" + n;
+    console.time(etiqueta);
+    clientesRecurrentes(ventas);
+    console.timeEnd(etiqueta);
+
+    let etiquetaSet = "clientesRecurrentesSet n=" + n;
+    console.time(etiquetaSet);
+    clientesRecurrentesSet(ventas);
+    console.timeEnd(etiquetaSet);
+
+    let etiquetaCompras = "comprasPorCliente n=" + n;
+    console.time(etiquetaCompras);
+    comprasPorCliente(ventas);
+    console.timeEnd(etiquetaCompras);
+}

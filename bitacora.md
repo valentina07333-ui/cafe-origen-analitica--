@@ -193,3 +193,42 @@ Las medidas coincidieron con mi predicción:
 No son O(n²) porque no tienen ciclos uno dentro de otro.
 
 No cuento como memoria extra el arreglo que recibe la función. Usan O(1): `valorVenta`, los indicadores de un ciclo y `totalVendidoConteo`, `ventaMayorConteo` y `primeraVentaConteo`. Usan O(n): versiones `M`, `totalCiudadCadena`, `ventasDelDia` y las funciones de clientes. `totalPorCiudad` y `totalPorCiudadConteo` guardan O(c); las agrupaciones por producto, O(p); las de clientes, O(u). c, p y u son cantidades distintas y no superan n. `topProductosPorValor` ordena todos los productos aunque al final devuelva k.
+
+## Clientes recurrentes
+
+### Entender
+
+- **Entrada:** lista de ventas con cliente y cantidad.
+- **Salida:** clientes que compraron más de una vez, sin repetirlos y en el orden en que aparecen.
+- **Reglas:** las versiones nuevas no cuentan cantidad 0 y no cambian la lista. `C01` y `c01` son distintos. La original sí cuenta cantidad 0.
+
+### Ejemplos y casos borde
+
+| Ventas | Versiones optimizadas | Versión original |
+|---|---|---|
+| Lista vacía | `[]` | `[]` |
+| `C01` una vez | `[]` | `[]` |
+| `C01,C02` | `[]` | `[]` |
+| `C01,C01,C01` | `[C01]` | `[C01]` |
+| `C02,C01,C02,C01` | `[C02,C01]` | `[C02,C01]` |
+| `C01` con cantidad 0 y `C01` con cantidad 1 | `[]` | `[C01]` |
+
+Con los 12 datos del Día 1, la versión original devuelve `[C01, C02, C03]`. En este caso coincide con las versiones optimizadas porque C06 solo tiene una fila de cantidad 0.
+
+Ejecuté `node src/verificar.js`. Ordené las listas antes de compararlas para que el orden distinto no afectara la prueba. Las tres versiones dieron el mismo resultado con los datos del Día 1 y con 5.000 ventas generadas.
+
+### Fuerza bruta
+
+La versión original compara cada venta con las que vienen después. Si encuentra el mismo cliente, usa `includes` para revisar si ya lo guardó.
+
+Probé cinco ventas: `C01`, `C02`, `C03`, `C01` y `C04`.
+
+| Venta | Comparaciones entre ventas |
+|---|---:|
+| 1 (`C01`) | 4 |
+| 2 (`C02`) | 3 |
+| 3 (`C03`) | 2 |
+| 4 (`C01`) | 1 |
+| **Total** | **10** |
+
+El resultado es `[C01]`. Con n ventas, los ciclos comparan `n(n-1)/2` parejas: eso es O(n²). `includes` hace búsquedas extra y, en el peor caso, la función puede llegar a O(n³). La lista puede guardar hasta n clientes.
