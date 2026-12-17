@@ -303,3 +303,68 @@ function ventasDelDia(ventas, fecha) {
 
   return resultado;
 }
+
+function totalVendidoConteo(ventas, contador) {
+  let suma = 0;
+
+  for (let i = 0; i < ventas.length; i++) {
+    contador.operaciones = contador.operaciones + 1;
+    contador.operaciones = contador.operaciones + 1;
+    if (ventas[i].cantidad > 0) {
+      suma = suma + valorVenta(ventas[i]);
+    }
+  }
+
+  return suma;
+}
+
+function ventaMayorConteo(ventas, contador) {
+  let mejor = null;
+
+  for (let i = 0; i < ventas.length; i++) {
+    contador.operaciones = contador.operaciones + 1;
+    contador.operaciones = contador.operaciones + 1;
+    if (ventas[i].cantidad > 0) {
+      contador.operaciones = contador.operaciones + 1;
+      if (mejor == null) {
+        mejor = ventas[i];
+      } else {
+        contador.operaciones = contador.operaciones + 1;
+        if (valorVenta(ventas[i]) > valorVenta(mejor)) {
+          mejor = ventas[i];
+        }
+      }
+    }
+  }
+
+  return mejor;
+}
+
+function totalPorCiudadConteo(ventas, contador) {
+  let resultado = {};
+
+  for (let i = 0; i < ventas.length; i++) {
+    contador.operaciones = contador.operaciones + 1;
+    contador.operaciones = contador.operaciones + 1;
+    let venta = ventas[i];
+    if (venta.cantidad > 0) {
+      let ciudad = convertirNombreCiudad(venta.ciudad);
+      contador.operaciones = contador.operaciones + 1;
+      if (resultado[ciudad] == null) {
+        resultado[ciudad] = 0;
+      }
+      resultado[ciudad] = resultado[ciudad] + valorVenta(venta);
+    }
+  }
+
+  return resultado;
+}
+
+function primeraVentaConteo(ventas, contador) {
+  contador.operaciones = contador.operaciones + 1;
+  if (ventas.length == 0) {
+    return null;
+  }
+  contador.operaciones = contador.operaciones + 1;
+  return ventas[0];
+}

@@ -172,3 +172,24 @@ Si llamamos k a las ventas que pasan el filtro, la cadena revisa n + n + k + k e
 - **Causa:** el contador de ventas era 0 y no se revisaba antes de dividir.
 - **Corrección:** primero reviso si el contador es 0. Si lo es, devuelvo 0; si no, hago la división.
 
+## Conteos y memoria
+
+Antes de medir, pensé que con 10 veces más ventas habría más o menos 10 veces más operaciones. `totalVendidoConteo` hace 2 operaciones por venta, así que sube exactamente 10 veces. `ventaMayorConteo` también debería subir cerca de 10 veces. `totalPorCiudadConteo` hace hasta 3 operaciones por venta, así que también sube cerca de 10 veces. No espero que suban 100 veces porque no comparan cada venta con todas las demás.
+
+| n | Total vendido | Venta mayor | Total por ciudad | Primera venta |
+|---:|---:|---:|---:|---:|
+| 100 | 200 | 399 | 300 | 2 |
+| 1.000 | 2.000 | 3.999 | 3.000 | 2 |
+| 10.000 | 20.000 | 39.999 | 30.000 | 2 |
+| 100.000 | 200.000 | 399.999 | 300.000 | 2 |
+
+Las medidas coincidieron con mi predicción:
+
+- `totalVendidoConteo`: 200 → 2.000 operaciones; un ciclo, O(n).
+- `ventaMayorConteo`: 399 → 3.999; un ciclo, O(n).
+- `totalPorCiudadConteo`: 300 → 3.000; un ciclo, O(n).
+- `primeraVentaConteo`: 2 → 2; no recorre la lista, O(1).
+
+No son O(n²) porque no tienen ciclos uno dentro de otro.
+
+No cuento como memoria extra el arreglo que recibe la función. Usan O(1): `valorVenta`, los indicadores de un ciclo y `totalVendidoConteo`, `ventaMayorConteo` y `primeraVentaConteo`. Usan O(n): versiones `M`, `totalCiudadCadena`, `ventasDelDia` y las funciones de clientes. `totalPorCiudad` y `totalPorCiudadConteo` guardan O(c); las agrupaciones por producto, O(p); las de clientes, O(u). c, p y u son cantidades distintas y no superan n. `topProductosPorValor` ordena todos los productos aunque al final devuelva k.
