@@ -53,3 +53,54 @@ Los conteos no incluyen cada instrucción de JavaScript; son las visitas y compa
 Probé las dos funciones con 10.000 ventas y dieron el mismo total. `totalCiudadCadena` hace cuatro pasos y crea tres listas. `totalCiudadUnaPasada` revisa cada venta una vez y no crea listas. Las dos son O(n): con más ventas, hacen más trabajo. Aunque la cadena hace cuatro pasos, ese número no cambia. Elegí la versión de una pasada porque usa menos memoria.
 
 `clientesRecurrentes` usa un `Map` para no comparar cada venta con todas las demás.
+
+## Proyección
+
+No ejecuté las funciones con un millón de ventas. Para las que crecen más o menos en línea, multipliqué por 100 el tiempo medido con 10.000 ventas. Para las funciones de clientes usé también las mediciones con 100.000. Son estimaciones; los tiempos pueden variar.
+
+| Función o reporte | Tiempo estimado con 1.000.000 de ventas |
+|---|---:|
+| `valorVenta` | Casi inmediato por llamada; ya está incluido en los cálculos |
+| `totalVendido` | 0,29 s |
+| `unidadesVendidas` | 0,12 s |
+| `ventaMayor` | 0,04 s |
+| `ticketPromedio` | 0,11 s |
+| `ventasPorCiudad` | 0,10 s |
+| `totalVendidoM` | 1,18 s |
+| `unidadesVendidasM` | 0,09 s |
+| `ventasPorCiudadM` | 0,18 s |
+| `totalCiudadUnaPasada` | 0,14 s |
+| `totalCiudadCadena` | 0,26 s |
+| `totalPorCiudad` | 0,23 s |
+| `productoEstrellaPorCiudad` | 0,68 s |
+| `primerClienteUnico` | 0,13 s |
+| `unidadesPorProducto` | 0,12 s |
+| `topProductosPorValor` | 0,11 s, si hay pocos productos |
+| `ventasDelDia` | 0,06 s |
+| `totalVendidoConteo` | 0,06 s |
+| `ventaMayorConteo` | 0,06 s |
+| `totalPorCiudadConteo` | 0,16 s |
+| `primeraVentaConteo` | Casi igual que ahora |
+| `comprasPorCliente` | 0,04 s |
+| `clientesRecurrentes` | 0,10 s |
+| `clientesRecurrentesSet` | 0,07 s |
+| Reporte completo v0.1 | 0,73 s |
+| Reporte completo v1.0 | 1,20 s |
+| `clientesRecurrentesOriginal` | Cerca de 57 min, si sigue creciendo como en la prueba |
+
+Para `clientesRecurrentesOriginal`, usé el tiempo medido con 100.000 ventas: 34,166 s. Si al multiplicar las ventas por 10 el tiempo crece unas 100 veces, tardaría unos 3.417 s, es decir, cerca de 57 min. Esta cuenta sigue el comportamiento de los datos generados; en otros datos podría tardar más. No ejecuté esta prueba con un millón.
+
+Los tiempos documentados para v0.1 fueron 38,23 ms con 10.000 ventas y 72,61 ms con 100.000. Volví a medir v1.0 con cinco ejecuciones por tamaño; la mediana fue 60 ms con 10.000 y 120 ms con 100.000. El proceso incluye el arranque de Node, generar los datos y ejecutar el reporte; para evitar que la terminal afecte la medida, la salida se redirigió. En el primer proceso se observa el calentamiento de Node, por lo que reporto la mediana. En esta máquina v1.0 demoró cerca de 1,57× y 1,65× respectivamente: calcula más secciones, pero sigue bajo un segundo con 100.000 ventas. No proyecto aparte los ayudantes que trabajan con un solo dato; su tiempo ya está dentro de los reportes. Las funciones que reciben un catálogo o una lista de días no trabajan con un millón de ventas.
+
+## Riesgos
+
+Las ordené de la que más se demora a la que menos.
+
+1. **Mayor riesgo: `clientesRecurrentesOriginal`.** Revisa las ventas muchas veces. La medición documentada con 100.000 ventas fue de 34,166 s. Es mejor usar las versiones nuevas.
+2. **Riesgo alto:** `comboRegalo` y `comboRegaloFuerzaBruta` comparan productos de dos en dos. Si el catálogo crece, pueden tardar mucho. `mejorSemanaBruta` también tarda más si se revisan muchos días.
+3. **Riesgo medio:** funciones con `filter`, `map` o grupos guardan listas y datos extra. Si hay más ventas, pueden necesitar más memoria.
+4. **Menor riesgo:** `totalVendido` y `totalCiudadUnaPasada` revisan las ventas una vez y solo guardan un total.
+
+## Plan de optimización
+
+`clientesRecurrentesOriginal` revisa varias veces las mismas ventas y puede volver a buscar al mismo cliente. Para mejorarla, se puede contar cada cliente mientras se recorren las ventas. Un `Map` puede guardar esos conteos. Al final, se devuelven los clientes con más de una compra. Aquí solo explico la idea; no cambio el código.
