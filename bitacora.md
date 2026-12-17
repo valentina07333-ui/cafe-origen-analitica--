@@ -272,3 +272,44 @@ Antes calculé 22 s para 100.000 ventas, pero tardaron 34,166 s. Para un millón
 ### Conclusión para la gerente
 
 El reporte se demora porque vuelve a revisar muchas ventas para encontrar a los clientes que compraron más de una vez. Mientras más ventas hay, más tarda. Con 100.000 ventas tardó cerca de 35 segundos; con un millón podría tardar cerca de una hora. La versión mejorada revisa la lista una sola vez y es mucho más rápida.
+
+## Catálogo, producto estrella y cupón
+
+Precios: Origen Nariño 250 g $26.000; Origen Huila 500 g $42.000; Origen Sierra 500 g $45.000; filtros de papel x100 $18.000; taza de cerámica $35.000; Origen Huila 1 kg $79.000; prensa francesa $95.000; molino manual $120.000.
+
+### Combo para la tarjeta regalo
+
+`comboRegalo(catalogo, valor)` prueba productos de dos en dos. No usa el mismo producto dos veces. Si encuentra dos precios que suman el valor, devuelve sus nombres; si no, devuelve `null`.
+
+Si hay n productos, en el peor caso prueba muchas parejas: su tiempo es O(n²). Solo devuelve dos productos, así que usa O(1) memoria extra. La otra versión, `comboRegaloFuerzaBruta`, guarda todas las parejas que encuentra; si encuentra m parejas, usa O(m) memoria.
+
+La versión mejorada, `comboRegaloOptimizado`, usa un `Map` para recordar los productos que ya revisó:
+
+1. Toma un producto y calcula cuánto dinero falta.
+2. Busca ese precio en el `Map`.
+3. Si lo encuentra, devuelve los dos productos. Si no, guarda el producto actual y sigue. Como guarda el producto después de buscar, no lo combina consigo mismo.
+
+Pruebas: con $87.000 devuelve Origen Huila 500 g + Origen Sierra 500 g; con $61.000 devuelve Origen Nariño 250 g + taza de cerámica; con $62.000 devuelve `null`.
+
+Traza para $87.000:
+
+1. Nariño cuesta $26.000. Faltan $61.000; todavía no lo tengo guardado. Guardo Nariño.
+2. Huila cuesta $42.000. Faltan $45.000; todavía no lo tengo guardado. Guardo Huila.
+3. Sierra cuesta $45.000. Faltan $42.000; Huila está guardado. Devuelvo Huila + Sierra.
+
+Como la versión mejorada revisa cada producto una vez, tarda O(n) en promedio. El `Map` guarda hasta n productos, así que usa O(n) memoria.
+
+### Producto estrella por ciudad
+
+`productoEstrellaPorCiudad` cuenta cuántas veces aparece cada producto en cada ciudad y luego elige el que tiene el conteo más alto. No cuenta ventas con cantidad 0. Si dos productos empatan, gana el que apareció primero.
+
+Recorre las ventas y sus conteos, por eso tarda O(n) en promedio y usa O(n) memoria. Día 1: Medellín → Origen Huila 500 g; Bogotá → Origen Nariño 250 g; Cali → prensa francesa; Pereira → Origen Huila 500 g. Sin ventas devuelve `{}`.
+
+### Primer cliente que compró una sola vez
+
+`primerClienteUnico` hace dos recorridos:
+
+1. Cuenta en un `Map` las ventas de cada cliente. Solo cuenta las que tienen cantidad mayor que 0.
+2. Vuelve al inicio y devuelve el primer cliente cuyo conteo es 1.
+
+Son dos recorridos de n ventas; por eso tarda O(n) en promedio. El `Map` guarda los u clientes distintos, así que usa O(u) memoria. En los datos del Día 1 devuelve C04. Si no hay ventas o ningún cliente compró una sola vez, devuelve `null`.

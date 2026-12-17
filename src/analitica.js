@@ -438,3 +438,55 @@ function clientesRecurrentesSet(ventas) {
 
   return resultado;
 }
+
+function comboRegaloFuerzaBruta(catalogo, valor) {
+  let resultado = [];
+
+  for (let i = 0; i < catalogo.length; i++) {
+    for (let j = i + 1; j < catalogo.length; j++) {
+      if (catalogo[i].precio + catalogo[j].precio == valor) {
+        resultado.push([
+          catalogo[i].producto,
+          catalogo[j].producto
+        ]);
+      }
+    }
+  }
+
+  return resultado;
+}
+
+function comboRegalo(catalogo, valor) {
+  for (let i = 0; i < catalogo.length; i++) {
+    for (let j = i + 1; j < catalogo.length; j++) {
+      if (catalogo[i].precio + catalogo[j].precio === valor) {
+        return [catalogo[i].producto, catalogo[j].producto];
+      }
+    }
+  }
+
+  return null;
+}
+
+function comboRegaloOptimizado(catalogo, valor) {
+  let guardados = new Map();
+
+  for (let i = 0; i < catalogo.length; i++) {
+    let faltante = valor - catalogo[i].precio;
+
+    if (guardados.has(faltante)) {
+      let anterior = guardados.get(faltante);
+      if (anterior.indice != i) {
+        return [anterior.producto, catalogo[i].producto];
+      }
+    }
+
+    let actual = {
+      indice: i,
+      producto: catalogo[i].producto
+    };
+    guardados.set(catalogo[i].precio, actual);
+  }
+
+  return null;
+}

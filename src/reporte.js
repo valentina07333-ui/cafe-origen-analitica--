@@ -83,3 +83,51 @@ resumenDia(argumento == null ? "2026-09-05" : ventas[0].fecha);
 resumenDia(argumento == null ? "2026-09-07" : "2026-10-01");
 
 console.log("");
+console.log("CLIENTES RECURRENTES");
+let clientes = analitica.clientesRecurrentes(ventas);
+console.log("Cantidad:", clientes.length);
+if (clientes.length > 0) {
+  let lista = [];
+  let limite = 10;
+  if (clientes.length < limite) limite = clientes.length;
+  for (let i = 0; i < limite; i++) {
+    lista.push(clientes[i]);
+  }
+  let muestra = "";
+  for (let i = 0; i < lista.length; i++) {
+    if (i > 0) muestra = `${muestra}, `;
+    muestra = `${muestra}${lista[i]}`;
+  }
+  if (clientes.length > 10) {
+    console.log("Muestra (primeros 10):", muestra);
+  } else {
+    console.log("Clientes:", muestra);
+  }
+}
+
+console.log("");
+console.log("PRODUCTO ESTRELLA POR CIUDAD");
+let estrellas = analitica.productoEstrellaPorCiudad(ventas);
+let nombresCiudades = Object.keys(estrellas);
+for (let i = 0; i < nombresCiudades.length; i++) {
+  let ciudad = nombresCiudades[i];
+  console.log(`${ciudad}:`, estrellas[ciudad]);
+}
+
+console.log("");
+console.log("COMBO DE REGALO SUGERIDO ($87.000)");
+let combo = analitica.comboRegaloOptimizado(catalogo, 87000);
+if (combo == null) {
+  console.log("Productos:", "Sin combinación");
+} else {
+  console.log(`Productos: ${combo.join(" + ")}`);
+}
+
+console.log("");
+console.log("CLIENTE PARA CUPÓN DE REGRESO");
+let clienteUnico = analitica.primerClienteUnico(ventas);
+if (clienteUnico == null) {
+  console.log("Primer cliente con una compra:", "Ninguno");
+} else {
+  console.log("Primer cliente con una compra:", clienteUnico);
+}
