@@ -362,3 +362,24 @@ Traza para $100.000 (precios en miles; si pasa el presupuesto bajo el derecho; s
 | Huila 500 g 42 | Sierra 45 | 87 | Conservo 97; se cruzan |
 
 El par queda $3.000 por debajo del presupuesto.
+
+## Cierre de la semana: 12 MiniRetos
+
+Un `Map` me ayuda a guardar un dato con su cuenta. Un `Set` guarda datos sin repetir.
+
+| MiniReto | Qué hice | Cómo lo hice |
+|---|---|---|
+| 1. Datos y casos especiales | Preparé la lista de ventas. | Revisé qué significa cada dato y encontré la ciudad escrita de dos formas y una cantidad en cero. |
+| 2. Números del día | Calculé ventas, unidades, venta más grande, promedio y totales por ciudad. | Recorrí las ventas una por una. Salté las de cantidad cero y probé también una lista vacía. |
+| 3. Del ciclo al método | Hice los mismos cálculos con métodos de arreglos y agrupé por ciudad y producto. | Comparé las respuestas con las de los ciclos. También miré que algunos métodos crean listas temporales. |
+| 4. Reporte v0.1 | Mostré los primeros resultados en la terminal. | Junté los cálculos y corregí ciudades repetidas y un promedio que no daba un número (`NaN`). |
+| 5. Medir el trabajo | Creé ventas de prueba y conté operaciones. | Probé listas de distintos tamaños y conté cuántas veces revisaba el programa los datos. |
+| 6. Encontrar lo lento | Revisé la búsqueda de clientes repetidos. | Medí la versión inicial y vi que comparar ventas entre sí se vuelve lento cuando hay muchas. |
+| 7. Tiempo y memoria | Comparé dos formas de sumar ventas por ciudad. | Revisé el tiempo y las listas extra. Elegí la versión que recorre los datos una vez. |
+| 8. Informe v0.2 | Escribí el informe de rendimiento. | Anoté tiempos, memoria y qué partes podrían tardar más si crecen los datos. |
+| 9. Clientes recurrentes | Hice versiones con `Map` y `Set`. | Guardé cada cliente mientras recorría las ventas, en vez de comparar todas las parejas. Luego comparé las respuestas. |
+| 10. Análisis comercial | Agregué el combo de regalo, el producto más vendido por ciudad y el cliente para cupón. | Para el combo, guardé precios en un `Map` y busqué el que faltaba. También usé conteos para elegir productos y clientes. |
+| 11. Semana y presupuesto | Busqué la mejor semana y el par de productos que más se acerca al presupuesto. | Para la semana, quité el día que salía y sumé el que entraba. Para los productos, ordené los precios y moví dos punteros. |
+| 12. Reporte v1.0 | Uní los análisis en el reporte final. | Añadí el modo con ventas reales o generadas, probé el reporte y documenté cómo usarlo y cuánto tarda. |
+
+Los retos 1–4 formaron los datos y el primer reporte. Los retos 5–8 sirvieron para medirlo y encontrar qué mejorar. En los retos 9–11 hice las mejoras. En el reto 12 reuní todo en Café Origen v1.0.

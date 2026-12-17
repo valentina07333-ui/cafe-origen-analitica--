@@ -134,3 +134,14 @@ También se ve al contar el trabajo: la versión original compara cada venta con
 En las nuevas versiones, u es la cantidad de clientes distintos y no puede ser mayor que n. Por eso n + u crece en línea con las ventas: O(n). Las comparaciones por pares de la original crecen como O(n²); además, `includes` puede hacer que su peor caso llegue a O(n³).
 
 La mejora también usa memoria para guardar los clientes distintos. Es O(u), y como u puede llegar a n, en el peor caso es O(n). A cambio, `Map` y `Set` evitan volver a recorrer la lista para encontrar un cliente; esas búsquedas toman O(1) en promedio.
+
+## Tiempo total del reporte: v0.1 y v1.0
+
+Comparé el primer reporte, v0.1, con el reporte final, v1.0. Adapté la entrada de v0.1 para usar la misma cantidad de ventas y la misma semilla; así recibieron los mismos datos. Para medir el tiempo completo conté el inicio de Node, la creación de datos, los cálculos y la impresión del reporte. Hice 3 corridas de preparación y luego 7 mediciones; la tabla muestra el valor del medio.
+
+| Ventas | v0.1 | v1.0 | Diferencia |
+|---:|---:|---:|---:|
+| 10.000 | 38,23 ms | 60 ms | v1.0 +21,77 ms (1,57×) |
+| 100.000 | 72,61 ms | 120 ms | v1.0 +47,39 ms (1,65×) |
+
+El v1.0 tarda un poco más porque también calcula clientes recurrentes, productos por ciudad, combos, cupones, la mejor semana y el par para el presupuesto. El v0.1 no tenía esas partes. Esta comparación es del reporte completo, no de una sola función. Los tiempos pueden cambiar según el equipo.
