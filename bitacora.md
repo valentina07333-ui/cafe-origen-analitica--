@@ -124,3 +124,11 @@ Esta tabla junta mis trazas de `totalVendido` y `ventaMayor`. El total va crecie
 | 6 | 2 | 26.000 | 52.000 | 434.000 | 5 |
 | 7 | 1 | 120.000 | 120.000 | 554.000 | 5 |
 | 8 | 0 | 42.000 | — | 554.000 | 5 |
+| 9 | 2 | 45.000 | 90.000 | 644.000 | 5 |
+| 10 | 4 | 42.000 | 168.000 | 812.000 | 10* |
+| 11 | 1 | 95.000 | 95.000 | 907.000 | 10 |
+| 12 | 3 | 26.000 | 78.000 | 985.000 | 10 |
+
+Usé la traza para revisar dos respuestas a mano. Sumé las ventas con cantidad mayor que 0 y me dio 985.000. También comparé los valores y la venta mayor quedó con el id 10, por 168.000. Después ejecuté `node src/pruebas.js`: mostró 985000 y el id 10. Los dos resultados coinciden.
+
+También comparé estilos. Las versiones `M` de los tres indicadores usan `filter`, `map` y `reduce`, así que

@@ -82,3 +82,209 @@ function ventasPorCiudad(ventas, ciudad){
     }
     return totalCiudad;
 }
+function totalVendidoM(ventas) {
+    let validas=ventas.filter(function (venta){
+        return venta.cantidad>0;
+    });
+
+    let valores=validas.map(function(venta){
+        return valorVenta(venta);
+    });
+
+    return valores.reduce(function(suma,valor){
+        return suma+valor;
+    },0);
+}
+
+function unidadesVendidasM(ventas){
+    let validas=ventas.filter(function(venta){
+        return venta.cantidad>0;
+ });
+
+ let cantidades=validas.map(function(venta){
+    return venta.cantidad;
+ });
+
+ return cantidades.reduce(function(suma,cantidad){
+    return suma+cantidad;
+ },0);
+}
+
+function ventasPorCiudadM(ventas,ciudad){
+    let buscada=normalizarTexto(ciudad);
+
+    let validas=ventas.filter(function(venta){
+        let ciudadVenta=normalizarTexto(venta.ciudad);
+        return venta.cantidad>0 && ciudadVenta==buscada;
+    });
+
+    let valores=validas.map(function(venta){
+        return valorVenta(venta);
+    });
+
+    return valores.reduce(function(suma, valor){
+        return suma+valor;
+    },0);
+}
+
+function totalCiudadUnaPasada(ventas,ciudad){
+    let buscada =normalizarTexto(ciudad);
+    let suma=0;
+
+    for(let i=0; i<ventas.length; i++){
+        let venta=ventas[i];
+        let ciudadVenta=normalizarTexto(venta.ciudad);
+        if (venta.cantidad>0 && ciudadVenta==buscada){
+            suma=suma+valorVenta(venta);
+        }
+    }
+    return suma;
+}
+function totalCiudadCadena(ventas,ciudad){
+    let buscada =normalizarTexto(ciudad);
+    return ventas
+    .map(function(venta){
+        return{
+            venta:venta,
+            ciudad:normalizarTexto(venta.ciudad)
+        };
+    })
+    .filter(function(dato){
+        return dato.venta.cantidad>0 && dato.ciudad==buscada;
+    })
+    .map(function(dato){
+        return valorVenta(dato.venta);
+    })
+    .reduce(function(suma,valor){
+        return suma+valor;
+    },0);
+}
+
+function convertirNombreCiudad(ciudad){
+    let texto=normalizarTexto(ciudad);
+    return texto.charAt(0).toUpperCase()+texto.slice(1);
+}
+function totalPorCiudad(ventas){
+    let resultado={};
+
+    for(let i=0;i<ventas.length; i++){
+        let venta=ventas[i];
+        if(venta.cantidad>0){
+            let ciudad=convertirNombreCiudad(venta.ciudad);
+            if(resultado[ciudad]==null){
+                resultado[ciudad]=0;
+            }
+            resultado[ciudad]=resultado[ciudad]+valorVenta(venta);
+        }
+    }
+    return resultado;
+}
+
+function productoEstrellaPorCiudad(ventas){
+    let productosPorCiudad= new Map();
+
+    for(let i=0; i<ventas.length; i++){
+        let venta= ventas[i];
+        if(venta.cantidad>0){
+            let ciudad=convertirNombreCiudad(venta.ciudad);
+
+            if(productosPorCiudad.has(ciudad)==false){
+                productosPorCiudad.set(ciudad, new Map());
+            }
+
+            let productos=productosPorCiudad.get(ciudad);
+            if(productos.has(venta.producto)==false){
+                productos.set(venta.producto,0);
+            }
+
+            productos.set(venta.producto, productos.get(venta.producto)+1);
+        }
+    }
+
+    let resultado={};
+    let ciudades=productosPorCiudad.keys();
+
+    for(let ciudad of ciudades){
+        let productos=productosPorCiudad.get(ciudad);
+        let nombres= productos.keys();
+        let estrella= null;
+        let mayor=0;
+
+        for(let producto of nombres){
+            let veces=productos.get(producto);
+            if (estrella==null || veces > mayor){
+                estrella=producto;
+                mayor=veces;
+            }
+        }
+
+        resultado[ciudad]=estrella;
+    }
+
+    return resultado;
+}
+
+function primerClienteUnico(ventas){
+    let compras= new Map();
+
+    for(let i=0; i<ventas.length;i++){
+        let venta= ventas[i];
+        if (venta.cantidad>0){
+            if (compras.has(venta.cliente)==false){
+                compras.set(venta.cliente,0);
+            }
+            compras.set(venta.cliente,compras.get(venta.cliente)+1);
+        }
+    }
+
+    for(let i=0;i<ventas.length; i++){
+        let venta=ventas[i];
+        if(venta.cantidad>0){
+            if(compras.get(venta.cliente)==1){
+                return venta.cliente;
+            }
+        }
+    }
+    return null;
+}
+
+function unidadesPorProducto(ventas){
+    let resultado={};
+
+    for(let i=0;i<ventas.length;i++){
+        let venta=ventas[i];
+        if(venta.cantidad>0){
+            if(resultado[venta.producto]==null){
+                resultado[venta.producto]=0;
+            }
+            resultado[venta.producto]=resultado[venta.producto]+venta.cantidad;
+        }
+    }
+    return resultado;
+}
+
+function topProductosPorValor(ventas, k) {
+  let valores = {};
+
+  for (let i = 0; i < ventas.length; i++) {
+    let venta = ventas[i];
+    if (venta.cantidad > 0) {
+      if (valores[venta.producto] == null) {
+        valores[venta.producto] = 0;
+      }
+      valores[venta.producto] = valores[venta.producto] + valorVenta(venta);
+    }
+  }
+
+  if (!Number.isInteger(k) || k <= 0) {
+    return [];
+  }
+
+  let arreglo = [...Object.entries(valores)].map(function ([producto, valor]) {
+    return { producto: producto, valor: valor };
+  });
+  arreglo.sort(function (a, b) {
+    return b.valor - a.valor;
+  });
+  return arreglo.slice(0, k);
+}
