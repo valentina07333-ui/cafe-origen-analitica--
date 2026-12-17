@@ -490,3 +490,98 @@ function comboRegaloOptimizado(catalogo, valor) {
 
   return null;
 }
+
+function mejorSemanaBruta(dias, k) {
+  if (!Number.isInteger(k) || k <= 0 || k > dias.length) {
+    return null;
+  }
+
+  let mejor = 0;
+  let diaInicio = 0;
+  let hayMejor = false;
+
+  for (let i = 0; i <= dias.length - k; i++) {
+    let suma = 0;
+    for (let j = i; j < i + k; j++) {
+      suma = suma + dias[j];
+    }
+
+    if (hayMejor == false || suma > mejor) {
+      mejor = suma;
+      diaInicio = i + 1;
+      hayMejor = true;
+    }
+  }
+
+  return {
+    total: mejor,
+    diaInicio: diaInicio
+  };
+}
+
+function mejorSemana(dias, k) {
+  if (!Number.isInteger(k) || k <= 0 || k > dias.length) {
+    return null;
+  }
+
+  let suma = 0;
+  for (let i = 0; i < k; i++) {
+    suma = suma + dias[i];
+  }
+
+  let mejor = suma;
+  let inicio = 0;
+
+  for (let i = k; i < dias.length; i++) {
+    suma = suma - dias[i - k] + dias[i];
+    if (suma > mejor) {
+      mejor = suma;
+      inicio = i - k + 1;
+    }
+  }
+
+  return {
+    total: mejor,
+    diaInicio: inicio + 1
+  };
+}
+
+function parMasCercano(precios, presupuesto) {
+  if (!Array.isArray(precios) || precios.length < 2) {
+    return null;
+  }
+
+  let copia = [];
+  for (let i = 0; i < precios.length; i++) {
+    copia.push(precios[i]);
+  }
+
+  copia.sort(function (a, b) {
+    return a.precio - b.precio;
+  });
+
+  let izquierda = 0;
+  let derecha = copia.length - 1;
+  let mejorSuma = -Infinity;
+  let mejorPar = null;
+
+  while (izquierda < derecha) {
+    let suma = copia[izquierda].precio + copia[derecha].precio;
+
+    if (suma <= presupuesto) {
+      if (suma > mejorSuma) {
+        mejorSuma = suma;
+        mejorPar = [
+          copia[izquierda].producto,
+          copia[derecha].producto
+        ];
+      }
+      izquierda = izquierda + 1;
+    } else {
+      derecha = derecha - 1;
+    }
+  }
+
+  return mejorPar;
+}
+

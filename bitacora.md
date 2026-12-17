@@ -313,3 +313,52 @@ Recorre las ventas y sus conteos, por eso tarda O(n) en promedio y usa O(n) memo
 2. Vuelve al inicio y devuelve el primer cliente cuyo conteo es 1.
 
 Son dos recorridos de n ventas; por eso tarda O(n) en promedio. El `Map` guarda los u clientes distintos, así que usa O(u) memoria. En los datos del Día 1 devuelve C04. Si no hay ventas o ningún cliente compró una sola vez, devuelve `null`.
+
+## Mejor semana de septiembre
+
+Totales diarios (miles de pesos): 320, 410, 280, 390, 510, 620, 700, 300, 290, 450, 480, 530, 610, 680, 350, 330, 420, 470, 560, 640, 710, 380, 360, 440, 500, 590, 650, 720, 400, 370. Aquí, `n` es la cantidad de días y `k` la cantidad de días que tiene cada grupo.
+
+`mejorSemanaBruta(dias,k)` prueba cada grupo de k días y vuelve a sumar sus valores desde cero. En el peor caso hace O((n−k+1)×k) trabajo porque vuelve a sumar cada grupo. Usa O(1) memoria extra: no crea otra lista que crezca con los datos. Si k es fijo, el tiempo es O(n). Si k no es un número entero positivo o es mayor que la cantidad de días, devuelve `null`.
+
+`mejorSemana(dias,k)` suma primero los primeros k días. Para mover el grupo un día, resta el día que queda atrás y suma el nuevo día. Así no vuelve a sumar todo. Revisa la lista una vez: tarda O(n) y usa O(1) memoria extra. Devuelve el total más alto y el día en que empieza la semana; si hay empate, deja la primera.
+
+Con los datos de septiembre, las dos versiones encontraron un total de 3.670 (miles de pesos); la ventana empieza el día 24 y termina el 30.
+
+Así cambian las primeras ventanas (miles de pesos):
+
+```text
+1: [320 410 280 390 510 620 700] → 3.230
+2:  320 [410 280 390 510 620 700 300] → 3.210
+3:  320  410 [280 390 510 620 700 300 290] → 3.090
+```
+
+Al mover la ventana: 3.230−320+300=3.210; luego 3.210−410+290=3.090. También probé 100.000 días generados al azar (valores de 0 a 1.000): las dos versiones dieron 6.459 y la semana empieza el día 3.392. Para medir, primero corrí cada versión 5 veces sin contar esos tiempos. Después hice 15 rondas de 10 llamadas. En esta prueba, la fuerza bruta tardó 1,066 ms y la ventana deslizante 0,119 ms; la segunda fue casi 9 veces más rápida. Los tiempos pueden cambiar según el equipo.
+
+## Par más cercano al presupuesto
+
+`parMasCercano` hace una copia del catálogo y la ordena por precio, del más barato al más caro. Así no cambia el catálogo original. Después pone un puntero (una posición de la lista) en cada extremo:
+
+En esta parte, `n` es la cantidad de productos del catálogo.
+
+- Si los dos precios suman más que el presupuesto, mueve el puntero del producto más caro hacia la izquierda.
+- Si la suma cabe en el presupuesto, guarda ese par si es el mejor hasta ahora y mueve el puntero del producto más barato hacia la derecha.
+
+Devuelve dos productos distintos o `null` si no encuentra un par que quepa. Nunca supera el presupuesto.
+
+Ordenar cuesta O(n log n). Mover los punteros cuesta O(n), porque avanzan por la lista. Como primero hay que ordenar, el tiempo total es O(n log n). La copia ocupa O(n) memoria: si hay más productos, la copia también crece.
+
+Resultados: $100.000 → filtros x100 + Huila 1 kg = $97.000; $140.000 → Sierra 500 g + prensa = $140.000; $40.000 → `null` porque los dos más baratos suman $44.000.
+
+Traza para $100.000 (precios en miles; si pasa el presupuesto bajo el derecho; si cabe, avanzo el izquierdo para buscar una suma mayor):
+
+| Izq. | Der. | Suma | Qué hice |
+|---|---|---:|---|
+| Filtros 18 | Molino 120 | 138 | Bajo derecho |
+| Filtros 18 | Prensa 95 | 113 | Bajo derecho |
+| Filtros 18 | Huila 1 kg 79 | 97 | Guardo 97; subo izquierdo |
+| Nariño 26 | Huila 1 kg 79 | 105 | Bajo derecho |
+| Nariño 26 | Sierra 45 | 71 | Conservo 97; subo izquierdo |
+| Taza 35 | Sierra 45 | 80 | Conservo 97; subo izquierdo |
+| Huila 500 g 42 | Sierra 45 | 87 | Conservo 97; se cruzan |
+
+El par queda $3.000 por debajo del presupuesto.

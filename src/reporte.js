@@ -131,3 +131,32 @@ if (clienteUnico == null) {
 } else {
   console.log("Primer cliente con una compra:", clienteUnico);
 }
+
+console.log("");
+console.log("MEJOR SEMANA DE SEPTIEMBRE");
+let semana = analitica.mejorSemana(dias, 7);
+if (semana == null) {
+  console.log("Resultado:", "No hay suficientes días");
+} else {
+  let diasSemana = `${semana.diaInicio}–${semana.diaInicio + 6}`;
+  console.log("Días:", diasSemana);
+  let totalSemana = pesos(semana.total * 1000);
+  console.log("Total:", totalSemana);
+}
+
+console.log("");
+console.log("PAR MÁS CERCANO A PRESUPUESTO ($100.000)");
+let par = analitica.parMasCercano(catalogo, 100000);
+if (par == null) {
+  console.log("Resultado:", "No hay una combinación bajo el presupuesto");
+} else {
+  let precios = {};
+  for (let i = 0; i < catalogo.length; i++) {
+    precios[catalogo[i].producto] = catalogo[i].precio;
+  }
+  let total = precios[par[0]] + precios[par[1]];
+  console.log(`Productos: ${par.join(" + ")}`);
+  console.log("Total:", pesos(total));
+}
+
+console.log("");
