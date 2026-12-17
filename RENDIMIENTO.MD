@@ -104,3 +104,33 @@ Las ordené de la que más se demora a la que menos.
 ## Plan de optimización
 
 `clientesRecurrentesOriginal` revisa varias veces las mismas ventas y puede volver a buscar al mismo cliente. Para mejorarla, se puede contar cada cliente mientras se recorren las ventas. Un `Map` puede guardar esos conteos. Al final, se devuelven los clientes con más de una compra. Aquí solo explico la idea; no cambio el código.
+
+## Clientes recurrentes después del cambio
+
+Antes la función comparaba cada venta con las demás. Ahora `comprasPorCliente` lleva la cuenta en un `Map`, y `clientesRecurrentes` usa esos conteos para devolver los clientes repetidos. Dejé también `clientesRecurrentesSet` para hacer lo mismo con dos `Set`. Las dos versiones entregan los clientes en el mismo orden.
+
+En la última corrida de `node src/medir.js` con 100.000 ventas, contar las compras tardó 5,19 ms; obtener los recurrentes tardó 12,486 ms con `Map` y 6,565 ms con `Set`. La versión original se omitió en ese tamaño por su costo. Como referencia, una corrida anterior registrada en la bitácora midió 34,166 s para la original, 13,415 ms para `Map` y 10,053 ms para `Set`.
+
+### Comparación de tiempos
+
+Con 1.000 ventas las tres responden rápido. Con 10.000, la versión original tarda más que `Map` y `Set`. La medición de 100.000 ventas registrada en la bitácora fue de 34,166 s; otra corrida anterior dio cerca de 40 s.
+
+| Ventas | Original | `Map` | `Set` |
+|---:|---:|---:|---:|
+| 1.000 | 8,719 ms | 0,285 ms | 0,169 ms |
+| 10.000 | 209,167 ms | 1,35 ms | 1,651 ms |
+| 100.000 | 34,166 s | 13,415 ms | 10,053 ms |
+
+Los tiempos cambian un poco en cada corrida porque los datos se generan al azar. La medición de la versión original y las de `Map` y `Set` se hicieron en pruebas separadas.
+
+También se ve al contar el trabajo: la versión original compara cada venta con las que vienen después. Las otras dos revisan las ventas una vez y luego recorren la lista de clientes distintos.
+
+| Ventas | Pares revisados por la original | Trabajo de `Map` | Trabajo de `Set` |
+|---:|---:|---:|---:|
+| 1.000 | 499.500 | O(1.000 + u), lineal | O(1.000 + u), lineal |
+| 10.000 | 49.995.000 | O(10.000 + u), lineal | O(10.000 + u), lineal |
+| 100.000 | 4.999.950.000 | O(100.000 + u), lineal | O(100.000 + u), lineal |
+
+En las nuevas versiones, u es la cantidad de clientes distintos y no puede ser mayor que n. Por eso n + u crece en línea con las ventas: O(n). Las comparaciones por pares de la original crecen como O(n²); además, `includes` puede hacer que su peor caso llegue a O(n³).
+
+La mejora también usa memoria para guardar los clientes distintos. Es O(u), y como u puede llegar a n, en el peor caso es O(n). A cambio, `Map` y `Set` evitan volver a recorrer la lista para encontrar un cliente; esas búsquedas toman O(1) en promedio.

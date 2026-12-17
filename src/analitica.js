@@ -400,3 +400,41 @@ function clientesRecurrentesOriginal(ventas) {
   return recurrentes;
 }
 
+function clientesRecurrentes(ventas) {
+  let compras = comprasPorCliente(ventas);
+  let resultado = [];
+  let nombres = compras.keys();
+
+  for (let cliente of nombres) {
+    if (compras.get(cliente) > 1) {
+      resultado.push(cliente);
+    }
+  }
+
+  return resultado;
+}
+
+function clientesRecurrentesSet(ventas) {
+  let resultado = [];
+  let vistos = new Set();
+  let repetidos = new Set();
+
+  for (let i = 0; i < ventas.length; i++) {
+    let venta = ventas[i];
+    if (venta.cantidad > 0) {
+      if (vistos.has(venta.cliente)) {
+        repetidos.add(venta.cliente);
+      }
+      vistos.add(venta.cliente);
+    }
+  }
+
+  let nombres = vistos.values();
+  for (let cliente of nombres) {
+    if (repetidos.has(cliente)) {
+      resultado.push(cliente);
+    }
+  }
+
+  return resultado;
+}

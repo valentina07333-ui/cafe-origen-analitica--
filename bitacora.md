@@ -232,3 +232,43 @@ Probé cinco ventas: `C01`, `C02`, `C03`, `C01` y `C04`.
 | **Total** | **10** |
 
 El resultado es `[C01]`. Con n ventas, los ciclos comparan `n(n-1)/2` parejas: eso es O(n²). `includes` hace búsquedas extra y, en el peor caso, la función puede llegar a O(n³). La lista puede guardar hasta n clientes.
+
+### Idea para optimizar
+
+Se repiten las comparaciones y las búsquedas. Para mejorarlo, se puede recorrer la lista una vez y contar las compras válidas de cada cliente en un `Map`. Al final, se devuelven los clientes con más de una compra. Las versiones nuevas hacen esto: tardan O(n) en promedio y usan O(u) de memoria, donde u es el número de clientes distintos.
+
+### Intercambio entre tiempo y memoria
+
+La versión nueva guarda los clientes para no buscarlos varias veces. Usa más memoria, pero termina más rápido. Si hay más clientes, necesita guardar más datos.
+
+### Revisión de un compañero
+
+**Observación:** la versión original cuenta las filas con cantidad 0, pero las optimizadas no. Por eso pueden dar resultados distintos.
+
+**Respuesta:** lo comprobé con dos ventas de C01 y cantidad 0: la original devolvió `[C01]`; las versiones con `Map` y `Set` devolvieron `[]`. La observación es correcta. Mantengo la original para compararla con el código del compañero.
+
+Medí las tres versiones con los mismos datos en cada tamaño. La original tardó unos 34 s con 100.000 ventas. Los tiempos pueden cambiar:
+
+| Ventas | Tiempo | Al duplicar |
+|---:|---:|---:|
+| 1.000 | 4,547 ms | — |
+| 2.000 | 11,470 ms | ≈2,5× |
+| 4.000 | 30,560 ms | ≈2,7× |
+| 8.000 | 135,923 ms | ≈4,4× |
+| 16.000 | 569,033 ms | ≈4,2× |
+
+Al duplicar las ventas, el tiempo aumenta. De 8.000 a 16.000 fue casi 4 veces mayor. Esto se parece a O(n²), porque hay muchas parejas que comparar.
+
+Antes calculé 22 s para 100.000 ventas, pero tardaron 34,166 s. Para un millón calculo unos 57 min y no lo probé.
+
+| n | Pares original | Original | `Map` | `Set` |
+|---:|---:|---:|---:|---:|
+| 1.000 | 499.500 | 8,719 ms | 0,285 ms | 0,169 ms |
+| 10.000 | 49.995.000 | 209,167 ms | 1,35 ms | 1,651 ms |
+| 100.000 | 4.999.950.000 | 34,166 s* | 13,415 ms | 10,053 ms |
+
+*Estimación para un millón, no una prueba: original, `34,166 s × 100` ≈ 57 min; `Map`, 0,13 s; `Set`, 0,10 s.
+
+### Conclusión para la gerente
+
+El reporte se demora porque vuelve a revisar muchas ventas para encontrar a los clientes que compraron más de una vez. Mientras más ventas hay, más tarda. Con 100.000 ventas tardó cerca de 35 segundos; con un millón podría tardar cerca de una hora. La versión mejorada revisa la lista una sola vez y es mucho más rápida.
